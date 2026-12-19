@@ -19,6 +19,7 @@
 
 #include <QApplication>
 #include <QCheckBox>
+#include <QColorSpace>
 #include <QDesktopServices>
 #include <QDir>
 #include <QHash>
@@ -189,6 +190,7 @@ QIcon get_colorized_icon(const QIcon &icon,
             continue;
 
         QImage img = base.toImage().convertToFormat(QImage::Format_ARGB32);
+        img.setColorSpace(QColorSpace(QColorSpace::SRgb));
 
         const int sr = source_color.red();
         const int sg = source_color.green();
